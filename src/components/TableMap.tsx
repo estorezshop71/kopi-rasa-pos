@@ -22,7 +22,7 @@ export function TableMap({ tables, selectedId, onSelect, onRelease }: {
               <Armchair size={18} aria-hidden="true" /> Meja {String(t.number).padStart(2, '0')}
               <div className="text-xs"><Icon size={12} aria-hidden="true" /> {id.tableStatus[t.status]}</div>
             </button>
-            {onRelease && t.status === 'OCCUPIED' && <button type="button" className="btn btn-outline" style={{ minHeight: 36, fontSize: 13 }} onClick={() => onRelease(t)}>{id.action.releaseTable}</button>}
+            {onRelease && t.status !== 'AVAILABLE' && <button type="button" className="btn btn-outline" style={{ minHeight: 36, fontSize: 13 }} onClick={() => onRelease(t)}>{id.action.releaseTable}</button>}
           </div>
         );
       })}

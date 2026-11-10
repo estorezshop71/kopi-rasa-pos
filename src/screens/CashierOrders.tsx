@@ -75,7 +75,17 @@ export function CashierOrders() {
       </div>
 
       <h2 className="font-display text-xl mt-6">Peta Meja</h2>
-      <TableMap tables={state.tables} onRelease={(t) => { void act((s, _c, a) => releaseTable(s, t.id, a)).then((n) => n && toast(`Meja ${t.number} dilepas`)); }} />
+      <TableMap
+        tables={state.tables}
+        onRelease={(t) => {
+          void act((s, ctx, a) => {
+            if (t.status === 'RESERVED' && t.currentOrderId) {
+              return cancelOrder(s, t.currentOrderId, ctx);
+            }
+            return releaseTable(s, t.id, a);
+          }).then((n) => n && toast(`Meja ${String(t.number).padStart(2, '0')} dilepas`));
+        }}
+      />
 
       {dlg && (
         <Modal title={dlg.kind === 'reject' ? `${T.action.reject} ${dlg.order.orderNumber}` : `${T.action.proposeChange} ${dlg.order.orderNumber}`} onClose={close}>
