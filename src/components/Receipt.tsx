@@ -10,7 +10,10 @@ export function Receipt({ r }: { r: ReturnType<typeof buildReceipt> }) {
       <div className="row"><span>Kasir: {r.cashier}</span><span>{r.service}</span></div>
       <hr />
       {r.lines.map((l, i) => (
-        <div key={i}><div className="row"><span>{l.label}</span><span>{l.amount}</span></div>{l.unit && <div className="muted" style={{ paddingLeft: 12 }}>{l.unit}</div>}</div>
+        <div key={i} style={{ marginBottom: 4 }}>
+          <div className="row"><span>{l.label}</span><span>{l.amount}</span></div>
+          {l.unit && <div className="muted" style={{ paddingLeft: 12, fontSize: '0.9em' }}>{l.unit}</div>}
+        </div>
       ))}
       <hr />
       <div className="row"><span>Subtotal</span><span>{r.subtotal}</span></div>
@@ -20,7 +23,7 @@ export function Receipt({ r }: { r: ReturnType<typeof buildReceipt> }) {
       <div className="row"><span>Metode Pembayaran</span><span>{r.method}</span></div>
       {r.received && <div className="row"><span>Uang Diterima</span><span>{r.received}</span></div>}
       {r.change && <div className="row" style={{ fontWeight: 700 }}><span>Kembalian</span><span>{r.change}</span></div>}
-      <div style={{ textAlign: 'center', marginTop: 10 }}>Terima kasih</div>
+      <div style={{ textAlign: 'center', marginTop: 12, marginBottom: 4 }}>Terima kasih</div>
     </div>
   );
 }

@@ -69,6 +69,13 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 - **Aset Gambar Produk**: Seluruh 18 produk diperbarui dari ikon/avatar placeholder SVG menjadi **foto kuliner asli (real photography)** beresolusi tinggi di `public/images/products/*.jpg`. File `.svg` juga diperbarui menyematkan foto JPEG tersebut agar kompatibel dengan data seed yang sudah tersimpan di browser tanpa harus reset database demo. `src/storage/seed.ts` diperbarui menggunakan ekstensi `.jpg`.
 
 ### Diperbaiki
+- **Cetak Struk Thermal 80 mm (`globals.css`, `Receipt.tsx`, `CashierPayment.tsx`, `CashierReceipt.tsx`, `ui.tsx`)**:
+  - Memperbaiki layout cetak struk agar dimulai langsung dari paling atas kertas (tanpa ruang kosong/offset vertikal besar) dan tidak terpotong di baris total.
+  - Memperbaiki aturan `@page`: mengganti `size: 80mm auto` (yang sebelumnya diabaikan oleh Chrome sehingga jatuh ke US Letter) menjadi `size: 80mm 297mm; margin: 0;`, menekan header/footer bawaan peramban (URL/tanggal/nomor halaman).
+  - Me-reset `.overlay` dan `.modal` pada `@media print` (`position: static`, `overflow: visible`, `max-height: none`), menghilangkan bug flex centering dan pembatasan `max-height: 92dvh` modal yang memotong struk pada cetakan sebelumnya.
+  - Menambahkan pembungkus `.no-print` pada form pembayaran belakang modal, header modal, serta banner sukses, sehingga struk menjadi satu-satunya elemen cetak.
+  - Menambahkan reset scroll `window.scrollTo(0, 0)` sebelum `window.print()` untuk memastikan koordinat absolut tidak tergeser posisi scroll pengguna.
+  - Memberikan margin bawah pada teks penutup "Terima kasih" agar tidak terpotong pisau *auto-cutter* printer kasir.
 - `src/screens/CashierOrders.tsx` & `src/domain/orders.ts`: Menambahkan fungsi domain murni `withdrawProposal` dan 3 tombol aksi langsung (`Buka Status Pelanggan ↗`, `Tarik Usulan`, `Batalkan Pesanan`) pada kartu kasir berstatus `AWAITING_CUSTOMER_APPROVAL`, menyelesaikan masalah kartu terkunci/tidak bisa dieksekusi oleh kasir.
 - `src/app/AppProvider.tsx`: Membungkus komponen `GateInner` dengan `<Suspense fallback={...}>` untuk mengatasi prerendering dynamic client hooks (`usePathname()`) pada Next.js 16 build.
 - `src/screens/BoDashboard.tsx`: Menghilangkan closure variable mutation (`acc += m.pct`) di dalam `.map()` dengan `.reduce()`.

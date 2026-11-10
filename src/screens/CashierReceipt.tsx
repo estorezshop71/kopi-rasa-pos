@@ -14,9 +14,15 @@ export function CashierReceipt({ transactionId }: { transactionId: string }) {
   const o = tx && state.orders.find((x) => x.id === tx.orderId);
   if (!tx || !o) return <div className="main-pad"><EmptyState title="Struk tidak ditemukan" action={<Link href="/cashier/transactions" className="btn btn-primary">Kembali</Link>} /></div>;
   const r = buildReceipt(o, tx, state.settings, state.users.find((u) => u.id === tx.cashierId)?.displayName ?? '-');
+  const triggerPrint = () => {
+    if (typeof window !== 'undefined') {
+      window.scrollTo(0, 0);
+      window.print();
+    }
+  };
   return (
     <div className="main-pad" style={{ maxWidth: 420 }}>
-      <div className="no-print flex gap-2 mb-3"><Link href="/cashier/transactions" className="btn btn-outline">Kembali</Link><Button onClick={() => window.print()}><Printer size={18} aria-hidden="true" /> {T.action.reprint}</Button></div>
+      <div className="no-print flex gap-2 mb-3"><Link href="/cashier/transactions" className="btn btn-outline">Kembali</Link><Button onClick={triggerPrint}><Printer size={18} aria-hidden="true" /> {T.action.reprint}</Button></div>
       <Receipt r={r} />
     </div>
   );

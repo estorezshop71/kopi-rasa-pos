@@ -53,7 +53,7 @@ export function Modal({ title, onClose, children, busy }: { title: string; onClo
   return (
     <div className="overlay" role="presentation">
       <div className="modal" role="dialog" aria-modal="true" aria-label={title} tabIndex={-1} ref={ref}>
-        <div className="flex items-center justify-between gap-2 mb-3">
+        <div className="flex items-center justify-between gap-2 mb-3 no-print">
           <h2 className="font-display text-xl m-0">{title}</h2>
           <button type="button" className="icon-btn" aria-label="Tutup" onClick={onClose} disabled={busy}>✕</button>
         </div>
