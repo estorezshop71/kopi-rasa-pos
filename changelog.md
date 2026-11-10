@@ -66,6 +66,10 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 
 ### Diubah
 - `Agents.md` §0 dan blok status: G0 disetujui, fase aktif = Fase 1.
+- **Konfigurasi Deploy Cloudflare Pages (`next.config.ts`, `public/_redirects`, rute dinamis)**:
+  - Mengonfigurasi `output: 'export'` dan `images: { unoptimized: true }` pada `next.config.ts` untuk menghasilkan bundel statis murni (`out/`) yang siap dihosting pada Cloudflare Pages dengan biaya 0 dan performa CDN edge instan.
+  - Menambahkan file `public/_redirects` dengan aturan rewrite status 200 (`/cashier/payment/*`, `/cashier/receipt/*`, `/order/status/*`, dan `/* -> /index.html`) untuk mendukung client-side hydration pada dynamic routing SPA.
+  - Memisahkan komponen Server (`page.tsx`) dan Client (`client.tsx`) pada 3 rute dinamis dengan `generateStaticParams()` placeholder agar `next build` lolos 100% pada ekspor statis.
 - **Aset Gambar Produk**: Seluruh 18 produk diperbarui dari ikon/avatar placeholder SVG menjadi **foto kuliner asli (real photography)** beresolusi tinggi di `public/images/products/*.jpg`. File `.svg` juga diperbarui menyematkan foto JPEG tersebut agar kompatibel dengan data seed yang sudah tersimpan di browser tanpa harus reset database demo. `src/storage/seed.ts` diperbarui menggunakan ekstensi `.jpg`.
 
 ### Diperbaiki
