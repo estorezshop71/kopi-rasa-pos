@@ -1,0 +1,61 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+/* Kelas komponen (CSS biasa, bergantung hanya pada token). Utilitas tata letak memakai Tailwind. */
+html, body { background: var(--bg); color: var(--text); font-family: var(--font-sans), system-ui, sans-serif; font-size: 16px; }
+body { margin: 0; min-height: 100dvh; }
+.font-display { font-family: var(--font-serif), Georgia, serif; }
+.font-receipt { font-family: var(--font-mono), ui-monospace, monospace; }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--text-muted); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); padding: 16px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-lg);
+  font-family: var(--font-serif), Georgia, serif; font-weight: 700; border: 1px solid transparent; cursor: pointer; transition: background .15s; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); color: var(--on-primary); }
+.btn-primary:hover:not(:disabled) { background: var(--primary-strong); }
+.btn-outline { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn-danger { background: var(--danger); color: #fff; }
+.btn-ghost { background: transparent; color: var(--text); }
+.btn-block { width: 100%; min-height: 52px; }
+.icon-btn { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border-radius: var(--radius-lg);
+  background: var(--surface-muted); border: 1px solid var(--border); color: var(--text); cursor: pointer; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border-radius: var(--radius-pill);
+  background: var(--surface); border: 1px solid var(--border); font-family: var(--font-serif), Georgia, serif; font-weight: 700; white-space: nowrap; cursor: pointer; color: var(--text); }
+.chip[aria-pressed="true"], .chip[aria-current="page"] { background: var(--primary); color: var(--on-primary); border-color: transparent; }
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 10px; border-radius: var(--radius-pill); font-size: 12px; font-weight: 700; background: var(--primary-soft); color: var(--primary-strong); }
+.badge-success { background: var(--success-soft); color: var(--success); }
+.badge-danger { background: var(--danger-soft); color: var(--danger); }
+.badge-muted { background: var(--surface-muted); color: var(--text-muted); }
+.input { width: 100%; min-height: 48px; padding: 0 14px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--surface); color: var(--text); font: inherit; box-sizing: border-box; }
+.input[aria-invalid="true"] { border-color: var(--danger); }
+.field-error { color: var(--danger); font-size: 13px; margin-top: 4px; }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-xl); }
+.seg > button { flex: 1; min-height: 44px; border: 0; border-radius: var(--radius-lg); background: transparent; color: var(--text); font-family: var(--font-serif), Georgia, serif; font-weight: 700; cursor: pointer; }
+.seg > button[aria-checked="true"] { background: var(--primary); color: var(--on-primary); }
+.overlay { position: fixed; inset: 0; background: rgb(0 0 0 / .55); backdrop-filter: blur(3px); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+.modal { background: var(--surface); border-radius: var(--radius-xl); width: 100%; max-width: 480px; max-height: 92dvh; overflow: auto; padding: 20px; position: relative; }
+.product-img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: var(--radius-lg); background: var(--surface-muted); }
+.product-off { filter: grayscale(1); opacity: .55; }
+.nav-bottom { position: fixed; left: 0; right: 0; bottom: 0; display: flex; background: var(--surface); border-top: 1px solid var(--border); padding-bottom: env(safe-area-inset-bottom, 0); z-index: 30; }
+.nav-bottom a { flex: 1; min-height: 56px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 12px; color: var(--text-muted); text-decoration: none; }
+.nav-bottom a[aria-current="page"] { color: var(--primary-accent); font-weight: 700; }
+.skeleton { background: var(--surface-muted); border-radius: var(--radius-lg); animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+.table-cell { min-height: 72px; border-radius: var(--radius-lg); border: 2px solid var(--border); background: var(--surface); color: var(--text); padding: 8px; text-align: center; font-weight: 700; cursor: pointer; }
+.table-cell:disabled { cursor: not-allowed; opacity: .7; }
+.table-AVAILABLE { border-color: var(--success); } .table-RESERVED { border-color: var(--warning); } .table-OCCUPIED { border-color: var(--danger); }
+.donut { width: 120px; height: 120px; border-radius: 50%; }
+.receipt { background: var(--surface-muted); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; font-size: 14px; }
+.receipt hr { border: 0; border-top: 1px dashed var(--text-muted); margin: 10px 0; }
+.receipt .row { display: flex; justify-content: space-between; gap: 12px; }
+.toast { background: var(--text); color: var(--bg); padding: 10px 16px; border-radius: var(--radius-lg); box-shadow: var(--shadow-card); }
+.toast-error { background: var(--danger); color: #fff; }
+.main-pad { padding: 16px 16px 96px; max-width: 1200px; margin: 0 auto; }
+@media (min-width: 1024px) { .pos-grid { display: grid; grid-template-columns: 1fr 400px; gap: 20px; align-items: start; } .nav-bottom.cashier { display: none; } .main-pad { padding-bottom: 24px; } }
+@media print {
+  @page { size: 80mm auto; margin: 4mm; }
+  body * { visibility: hidden; }
+  .print-area, .print-area * { visibility: visible; }
+  .print-area { position: absolute; left: 0; top: 0; width: 72mm; background: #fff !important; color: #000 !important; border: 0; padding: 0; }
+  .no-print { display: none !important; }
+}

@@ -1,0 +1,34 @@
+/* Token desain — Design.md §3. Nilai estimasi dari Stitch; finalisasi di Fase 1. */
+:root {
+  --bg: #F9F7F3; --surface: #FFFFFF; --surface-muted: #F3EEE6; --border: #EAE2D6;
+  --text: #1F1712; --text-muted: #6B5B4E;
+  --primary: #B45309; --primary-strong: #92400E; --primary-accent: #D97706;
+  --primary-soft: #FEF3C7; --on-primary: #FFFFFF;
+  --success: #047857; --success-soft: #E6F6EF;
+  --warning: #B45309; --danger: #B91C1C; --danger-soft: #FDECEC; --focus: #D97706;
+  --radius-sm: 8px; --radius-md: 12px; --radius-lg: 16px; --radius-xl: 24px; --radius-pill: 9999px;
+  --shadow-card: 0 1px 2px rgb(60 40 20 / .06), 0 4px 16px rgb(60 40 20 / .06);
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --bg: #16110D; --surface: #211A14; --surface-muted: #2A2119; --border: #3A2E24;
+  --text: #F5EFE6; --text-muted: #B8A998;
+  --primary: #F59E0B; --primary-strong: #FBBF24; --primary-accent: #F59E0B;
+  --primary-soft: #3B2A10; --on-primary: #1F1712;
+  --success: #34D399; --success-soft: #0F2A21;
+  --warning: #FBBF24; --danger: #F87171; --danger-soft: #331616; --focus: #FBBF24;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16110D; --surface: #211A14; --surface-muted: #2A2119; --border: #3A2E24;
+    --text: #F5EFE6; --text-muted: #B8A998;
+    --primary: #F59E0B; --primary-strong: #FBBF24; --primary-accent: #F59E0B;
+    --primary-soft: #3B2A10; --on-primary: #1F1712;
+    --success: #34D399; --success-soft: #0F2A21;
+    --warning: #FBBF24; --danger: #F87171; --danger-soft: #331616; --focus: #FBBF24;
+    color-scheme: dark;
+  }
+}
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

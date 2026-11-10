@@ -1,0 +1,18 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": ["Design.md", "Schema.md", "Security.md", "changelog.md"],
+  "permission": {
+    "edit": "ask",
+    "bash": {
+      "*": "ask",
+      "git status": "allow",
+      "git diff*": "allow",
+      "git log*": "allow",
+      "rm *": "deny",
+      "git push*": "deny",
+      "git reset --hard*": "deny",
+      "curl *": "deny",
+      "wget *": "deny"
+    }
+  }
+}
