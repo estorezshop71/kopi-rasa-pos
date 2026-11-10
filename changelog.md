@@ -70,6 +70,8 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 
 ### Diubah
 - `Agents.md` §0 dan blok status: G0 disetujui, fase aktif = Fase 1.
+- **Konfigurasi Cloudflare Workers Static Assets (`wrangler.jsonc`)**:
+  - Menambahkan konfigurasi `wrangler.jsonc` dengan target direktori `./out` dan `"not_found_handling": "single-page-application"`. Konfigurasi ini memungkinkan perintah otomatis Cloudflare `npx wrangler deploy` langsung mengenali bundel statis SPA Next.js dan mempublikasikannya tanpa error.
 - **Konfigurasi Deploy Cloudflare Pages (`next.config.ts`, `public/_redirects`, rute dinamis)**:
   - Mengonfigurasi `output: 'export'` dan `images: { unoptimized: true }` pada `next.config.ts` untuk menghasilkan bundel statis murni (`out/`) yang siap dihosting pada Cloudflare Pages dengan biaya 0 dan performa CDN edge instan.
   - Menambahkan file `public/_redirects` dengan aturan rewrite status 200 (`/cashier/payment/*`, `/cashier/receipt/*`, `/order/status/*`, dan `/* -> /index.html`) untuk mendukung client-side hydration pada dynamic routing SPA.
