@@ -7,6 +7,7 @@ import type { Actor, Ctx, Role } from '../domain/types';
 import { commit, browserLock, loadState, resetDemoData, type Env } from '../storage/store';
 import type { AppState } from '../storage/state';
 import { clearSession, readSession, readTheme, writeSession, writeTheme, type Theme } from '../storage/prefs';
+import { fetchSupabaseState, syncChangesToSupabase, subscribeToSupabaseRealtime } from '../storage/supabase-sync';
 import { errorMessage } from '../lib/i18n/errors';
 import { id } from '../lib/i18n/id';
 import { Button, ErrorState, Skeleton } from '../components/ui';
@@ -50,9 +51,33 @@ export function AppProvider({ children }: { children: ReactNode }) {
     try { kv = window.localStorage; kv.getItem('kopirasa:probe'); } catch { setStatus('unavailable'); return; }
     envRef.current = { kv, now: () => new Date().toISOString(), ...(browserLock() ? { withLock: browserLock() } : {}) } as Env;
     refresh(); setSession(readSession(kv));
+
+    let active = true;
+    void fetchSupabaseState().then((remoteState) => {
+      if (remoteState && active) {
+        setState(remoteState);
+        setStatus('ready');
+        if (envRef.current) void commit(envRef.current, () => remoteState);
+      }
+    });
+
+    const unsubRealtime = subscribeToSupabaseRealtime(() => {
+      if (!active) return;
+      void fetchSupabaseState().then((latest) => {
+        if (latest && active) {
+          setState(latest);
+          if (envRef.current) void commit(envRef.current, () => latest);
+        }
+      });
+    });
+
     const onStorage = (e: StorageEvent) => { if (e.key === null || e.key.startsWith('kopirasa:v1:')) { refresh(); setSession(readSession(kv)); } };
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    return () => {
+      active = false;
+      unsubRealtime();
+      window.removeEventListener('storage', onStorage);
+    };
   }, [refresh]);
 
   // Validasi ulang sesi tiap state/sesi berubah (Security.md §3)
@@ -82,8 +107,14 @@ export function AppProvider({ children }: { children: ReactNode }) {
     const env = envRef.current; if (!env) return null;
     const ctx: Ctx = { now: new Date().toISOString(), newId: () => crypto.randomUUID() };
     try {
-      const next = await commit(env, (s) => ({ ...s, ...fn(s, ctx, actor) } as AppState));
-      setState(next); return next;
+      let computedChanges: Partial<AppState> = {};
+      const next = await commit(env, (s) => {
+        computedChanges = fn(s, ctx, actor);
+        return { ...s, ...computedChanges } as AppState;
+      });
+      setState(next);
+      void syncChangesToSupabase(computedChanges);
+      return next;
     } catch (e) { toast(errorMessage(e), 'error'); return null; }
   }, [actor, toast]);
 

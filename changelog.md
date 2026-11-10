@@ -36,6 +36,10 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 ## [Unreleased]
 
 ### Ditambahkan
+- **Integrasi Cloud Database Supabase & Realtime Sync (`src/lib/supabase.ts`, `src/storage/supabase-sync.ts`, `supabase/schema.sql`)**:
+  - Menghubungkan aplikasi ke proyek Supabase `zkizippqpzbevvegapke` dengan dependensi `@supabase/supabase-js`.
+  - Menginisialisasi 7 tabel database dengan RLS policy aman: `categories`, `products`, `dining_tables`, `orders`, `transactions`, `settings`, `users`.
+  - Menerapkan adapter sinkronisasi dua arah: memuat data cloud saat start, sinkronisasi perubahan lokal ke Supabase secara asinkron (*optimistic UI* dengan latensi 0ms), dan mendengarkan event *realtime* Supabase (WebSockets) sehingga pembaruan status meja dan pesanan langsung tersinkronkan seketika antar-perangkat.
 - **Fase 1 (Selesai Integrasi di Root)** — Penyiapan `package.json`, `tsconfig.json`, `next.config.ts`, `eslint.config.mjs`, `vitest.config.ts`, `.gitignore`, integrasi `src/` (domain, storage, components, screens, features, app), `public/images/products/*.svg`, dan `docs/source/stitch/`. Dependensi terpasang: `next@16.4.6`, `react@19.3.0`, `react-dom@19.3.0`, `lucide-react@1.70.0`, `tailwindcss@4.3.3`, `typescript@5`, `vitest@3.2.7`.
 - **Fase 2 (selesai, kode)** — `domain/admin.ts` (CRUD produk/kategori/pengguna/pengaturan dengan aturan I-12, I-13, A-13), `domain/auth.ts` (autentikasi demo, sesi 8 jam), `features/*` (keranjang, katalog, uang cepat, struk, antrean, dashboard), `storage/prefs.ts` (sesi/tema/keranjang tervalidasi), 18 gambar placeholder lokal `public/images/products/*.svg`.
 - **Fase 3–5 (kode)** — `app/AppProvider.tsx` (state, `act()` atomik, sesi, tema, toast, `Gate`/guard rute), `components/*` (ui, Shell, Catalog, CartPanel, TableMap, Receipt), `screens/*` dan rute App Router: Customer (`/order`, `/order/review`, `/order/status/[orderId]`), `/login`, Kasir (`/cashier/pos|orders|payment/[orderId]|receipt/[transactionId]|transactions|settings`), Back Office (`/backoffice/dashboard|products|categories|transactions|reports|users|settings`), Super Admin (`/super-admin/users`).
