@@ -24,7 +24,7 @@ export function CashierPayment({ orderId }: { orderId: string }) {
   const doneTxObj = doneTx ? state.transactions.find((t) => t.id === doneTx) : undefined;
   if (o.status !== 'CONFIRMED' && !doneTxObj) {
     return <div className="main-pad"><ErrorState message={tx ? 'Pesanan ini sudah dibayar.' : T.errors.reason.ORDER_NOT_CONFIRMED as string}
-      action={tx ? <Link href={`/cashier/receipt/${tx.id}`} className="btn btn-primary">Lihat Struk</Link> : back} /></div>;
+      action={tx ? <Link href={`/cashier/receipt?id=${tx.id}`} className="btn btn-primary">Lihat Struk</Link> : back} /></div>;
   }
 
   const received = method === 'CASH' ? parseMoneyInput(raw) : o.total;
@@ -103,7 +103,7 @@ export function CashierPayment({ orderId }: { orderId: string }) {
               <Button block onClick={() => router.push('/cashier/pos')}>{T.action.newTransaction}</Button>
               <div className="grid gap-2" style={{ gridTemplateColumns: '1fr 1fr' }}>
                 <Button variant="outline" onClick={triggerPrint}>{T.action.print}</Button>
-                <Link href={`/cashier/receipt/${doneTxObj.id}`} className="btn btn-outline" onClick={() => toast('Membuka struk')}>Lihat Struk</Link>
+                <Link href={`/cashier/receipt?id=${doneTxObj.id}`} className="btn btn-outline" onClick={() => toast('Membuka struk')}>Lihat Struk</Link>
               </div>
             </div>
           </Modal>

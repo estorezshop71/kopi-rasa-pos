@@ -55,7 +55,7 @@ export function CashierOrders() {
                     <Button variant="danger" onClick={() => setDlg({ kind: 'reject', order: o })}>{T.action.reject}</Button></>}
                   {o.status === 'AWAITING_CUSTOMER_APPROVAL' && (
                     <div className="flex gap-2 items-center" style={{ flexWrap: 'wrap' }}>
-                      <Link href={`/order/status/${o.id}`} target="_blank" className="btn btn-outline" style={{ minHeight: 40, padding: '0 12px', fontSize: 13 }}>
+                      <Link href={`/order/status?orderId=${o.id}`} target="_blank" className="btn btn-outline" style={{ minHeight: 40, padding: '0 12px', fontSize: 13 }}>
                         Buka Status Pelanggan ↗
                       </Link>
                       <Button variant="outline" onClick={() => { void act((s, ctx, a) => withdrawProposal(s, o.id, ctx, a)).then((n) => n && toast('Usulan ditarik, pesanan kembali ke review')); }}>
@@ -66,7 +66,7 @@ export function CashierOrders() {
                       </Button>
                     </div>
                   )}
-                  {o.status === 'CONFIRMED' && <Link href={`/cashier/payment/${o.id}`} className="btn btn-primary">Bayar</Link>}
+                  {o.status === 'CONFIRMED' && <Link href={`/cashier/payment?orderId=${o.id}`} className="btn btn-primary">Bayar</Link>}
                 </div>
               </Card>
             ))}

@@ -9,18 +9,32 @@ export default {
     const url = new URL(request.url);
     const pathname = url.pathname;
 
-    // Rewrite dynamic client-side routes to their pre-rendered preview templates
-    // so Next.js client-side router hydrates seamlessly on Cloudflare Workers
-    if (pathname.startsWith('/cashier/payment/') && !pathname.includes('.')) {
-      url.pathname = '/cashier/payment/preview';
+    // Redirect legacy dynamic path routes to query-param static routes
+    if (pathname.startsWith('/cashier/payment/')) {
+      const rest = pathname.slice('/cashier/payment/'.length);
+      const id = rest.split('/')[0].split('.')[0];
+      if (id && id !== 'preview') {
+        return Response.redirect(`${url.origin}/cashier/payment?orderId=${id}`, 302);
+      }
+      url.pathname = '/cashier/payment';
       return env.ASSETS.fetch(new Request(url.toString(), request));
     }
-    if (pathname.startsWith('/cashier/receipt/') && !pathname.includes('.')) {
-      url.pathname = '/cashier/receipt/preview';
+    if (pathname.startsWith('/cashier/receipt/')) {
+      const rest = pathname.slice('/cashier/receipt/'.length);
+      const id = rest.split('/')[0].split('.')[0];
+      if (id && id !== 'preview') {
+        return Response.redirect(`${url.origin}/cashier/receipt?id=${id}`, 302);
+      }
+      url.pathname = '/cashier/receipt';
       return env.ASSETS.fetch(new Request(url.toString(), request));
     }
-    if (pathname.startsWith('/order/status/') && !pathname.includes('.')) {
-      url.pathname = '/order/status/preview';
+    if (pathname.startsWith('/order/status/')) {
+      const rest = pathname.slice('/order/status/'.length);
+      const id = rest.split('/')[0].split('.')[0];
+      if (id && id !== 'preview') {
+        return Response.redirect(`${url.origin}/order/status?orderId=${id}`, 302);
+      }
+      url.pathname = '/order/status';
       return env.ASSETS.fetch(new Request(url.toString(), request));
     }
 

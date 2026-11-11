@@ -79,6 +79,11 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 - **Aset Gambar Produk**: Seluruh 18 produk diperbarui dari ikon/avatar placeholder SVG menjadi **foto kuliner asli (real photography)** beresolusi tinggi di `public/images/products/*.jpg`. File `.svg` juga diperbarui menyematkan foto JPEG tersebut agar kompatibel dengan data seed yang sudah tersimpan di browser tanpa harus reset database demo. `src/storage/seed.ts` diperbarui menggunakan ekstensi `.jpg`.
 
 ### Diperbaiki
+- **Navigasi Pembayaran Kasir & Struk SPA (`src/app/cashier/payment/page.tsx`, `src/app/cashier/receipt/page.tsx`, `src/app/order/status/page.tsx`, `src/worker.ts`)**:
+  - Memperbaiki bug di mana mengklik tombol "Bayar" di kasir menyebabkan browser terlempar ke menu pemesanan pelanggan (`/order`).
+  - Masalah terjadi karena Next.js static export pada Cloudflare tidak memiliki file HTML fisik untuk rute dinamis UUID (`/cashier/payment/<uuid>`), sehingga memicu 404 pada fallback SPA Cloudflare (`/index.html` yang menjalankan `redirect('/order')`).
+  - Solusi: Menyediakan halaman rute statis resmi berbasis *query parameter* (`/cashier/payment?orderId=...`, `/cashier/receipt?id=...`, `/order/status?orderId=...`). File statis HTML kini dihasilkan secara fisik pada build (`out/cashier/payment.html`), menjamin respons HTTP 200 langsung tanpa 404.
+  - Menambahkan pengalihan otomatis (302) pada `src/worker.ts` untuk setiap request rute dinamis lama ke format *query parameter*.
 - **Pembersihan Cache Direktori Build (`package.json`)**:
   - Menambahkan `node -e "fs.rmSync('out',{recursive:true,force:true})"` pada script `build` di `package.json` untuk memastikan direktori `./out` selalu bersih sebelum `next build` dijalankan. Ini mencegah file usang seperti `_redirects` yang sempat tercatat pada *build output cache* Cloudflare agar tidak muncul kembali.
 - **Rute Dinamis Next.js Dev Server & Cloudflare SPA (`next.config.ts`, `src/worker.ts`, rute dinamis `client.tsx`)**:

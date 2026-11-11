@@ -31,7 +31,7 @@ export function CashierPos() {
     if (!next) return;
     const created = next.orders[next.orders.length - 1];
     cart.clear(); setCartOpen(false);
-    if (created) router.push(goPay ? `/cashier/payment/${created.id}` : '/cashier/orders');
+    if (created) router.push(goPay ? `/cashier/payment?orderId=${created.id}` : '/cashier/orders');
   };
 
   const panel = (

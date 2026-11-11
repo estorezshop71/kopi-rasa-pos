@@ -24,7 +24,7 @@ export function CashierReport() {
       {today.length === 0 ? <EmptyState title="Belum ada transaksi hari ini" /> : (
         <div className="grid gap-2">
           {today.map((t) => (
-            <Link key={t.id} href={`/cashier/receipt/${t.id}`} className="card flex items-center justify-between" style={{ textDecoration: 'none', color: 'var(--text)' }}>
+            <Link key={t.id} href={`/cashier/receipt?id=${t.id}`} className="card flex items-center justify-between" style={{ textDecoration: 'none', color: 'var(--text)' }}>
               <span><b>{t.orderNumber}</b> <span className="muted text-sm">{formatTanggalWIB(t.paidAt)} • {T.paymentMethod[t.paymentMethod]}</span></span>
               <b className="num">{formatRupiah(t.amountDue)}</b>
             </Link>

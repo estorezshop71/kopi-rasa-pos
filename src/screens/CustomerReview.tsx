@@ -27,7 +27,7 @@ function Inner() {
     if (!next) return;
     const created = next.orders[next.orders.length - 1];
     cart.clear();
-    if (created) router.push(`/order/status/${created.id}`);
+    if (created) router.push(`/order/status?orderId=${created.id}`);
   };
   return (
     <>
