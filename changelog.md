@@ -98,7 +98,7 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 - `src/app/globals.css`: Menambahkan `@import "tailwindcss";` di baris paling atas untuk Tailwind v4.
 
 ### Dihapus
-- Tidak ada.
+- **`public/_redirects`**: Dihapus karena aturan rewrite `/* -> /index.html 200` bentrok dengan validasi API Cloudflare Assets (`code: 100324: Infinite loop detected in this rule`). Penanganan SPA routing sudah ditangani secara native dan aman via `"not_found_handling": "single-page-application"` di `wrangler.jsonc` serta rewrites di `src/worker.ts`.
 
 ### Pengujian
 - Repo riil (Integrasi Fase 1, 2026-11-10):

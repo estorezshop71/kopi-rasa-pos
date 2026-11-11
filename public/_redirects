@@ -1,5 +1,0 @@
-# Cloudflare Pages rewrite rules for Next.js SPA routing
-/cashier/payment/*   /cashier/payment/preview.html   200
-/cashier/receipt/*   /cashier/receipt/preview.html   200
-/order/status/*      /order/status/preview.html      200
-/*                   /index.html                     200
