@@ -79,6 +79,8 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 - **Aset Gambar Produk**: Seluruh 18 produk diperbarui dari ikon/avatar placeholder SVG menjadi **foto kuliner asli (real photography)** beresolusi tinggi di `public/images/products/*.jpg`. File `.svg` juga diperbarui menyematkan foto JPEG tersebut agar kompatibel dengan data seed yang sudah tersimpan di browser tanpa harus reset database demo. `src/storage/seed.ts` diperbarui menggunakan ekstensi `.jpg`.
 
 ### Diperbaiki
+- **Pembersihan Cache Direktori Build (`package.json`)**:
+  - Menambahkan `node -e "fs.rmSync('out',{recursive:true,force:true})"` pada script `build` di `package.json` untuk memastikan direktori `./out` selalu bersih sebelum `next build` dijalankan. Ini mencegah file usang seperti `_redirects` yang sempat tercatat pada *build output cache* Cloudflare agar tidak muncul kembali.
 - **Rute Dinamis Next.js Dev Server & Cloudflare SPA (`next.config.ts`, `src/worker.ts`, rute dinamis `client.tsx`)**:
   - Mengonfigurasi `output: 'export'` di `next.config.ts` agar hanya aktif saat build produksi (`process.env.NODE_ENV === 'production'`), sehingga saat server lokal dijalankan (`next dev`), rute dinamis dengan UUID acak (`/cashier/payment/[orderId]`, `/cashier/receipt/[transactionId]`, `/order/status/[orderId]`) dapat diakses normal tanpa terblokir runtime error `generateStaticParams()`.
   - Menambahkan URL rewrite di `src/worker.ts` untuk memetakan request rute dinamis ke file preview statis (`/cashier/payment/preview`, `/cashier/receipt/preview`, `/order/status/preview`).
