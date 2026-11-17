@@ -1,11 +1,12 @@
 'use client';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { ShoppingCart, Armchair } from 'lucide-react';
+import { ShoppingCart, Armchair, QrCode } from 'lucide-react';
 import { useApp } from '../app/AppProvider';
 import { CatalogView } from '../components/Catalog';
 import { CartPanel } from '../components/CartPanel';
 import { TableMap } from '../components/TableMap';
+import { TableQrModal } from '../components/TableQrModal';
 import { Button, Field, Modal, Segmented, Skeleton } from '../components/ui';
 import { cartCount, cartLines, cartTotals } from '../features/cart';
 import { useCart } from '../features/useCart';
@@ -16,6 +17,7 @@ import { id as T } from '../lib/i18n/id';
 export function CashierPos() {
   const { state, act, toast } = useApp(); const cart = useCart('cashier'); const router = useRouter();
   const [tableOpen, setTableOpen] = useState(false); const [cartOpen, setCartOpen] = useState(false); const [busy, setBusy] = useState(false);
+  const [qrOpen, setQrOpen] = useState(false);
   if (!state || !cart.ready) return <div className="main-pad"><Skeleton h={300} /></div>;
   const { orderType, tableId, customerName } = cart.meta;
   const table = state.tables.find((t) => t.id === tableId);
@@ -49,6 +51,7 @@ export function CashierPos() {
             options={[{ value: 'DINE_IN', label: T.orderType.DINE_IN }, { value: 'TAKE_AWAY', label: T.orderType.TAKE_AWAY }]} />
         </div>
         {orderType === 'DINE_IN' && <button type="button" className="chip" onClick={() => setTableOpen(true)}><Armchair size={18} aria-hidden="true" /> {table ? `Meja ${String(table.number).padStart(2, '0')}` : 'Pilih Meja'}</button>}
+        <button type="button" className="chip" onClick={() => setQrOpen(true)}><QrCode size={18} aria-hidden="true" /> QR Meja</button>
       </div>
       <div className="pos-grid">
         <CatalogView products={state.products} categories={state.categories} onAdd={(p) => cart.add(p.id)} />
@@ -67,6 +70,7 @@ export function CashierPos() {
           <TableMap tables={state.tables} selectedId={tableId} onSelect={(t) => { cart.setMeta({ tableId: t.id }); setTableOpen(false); }} />
         </Modal>
       )}
+      {qrOpen && <TableQrModal tables={state.tables} initialTableId={tableId || null} onClose={() => setQrOpen(false)} />}
     </div>
   );
 }

@@ -36,6 +36,10 @@ Validasi Build    : Typecheck 0 error, Lint 0 error/warn, 94 Unit Test lulus, Bu
 ## [Unreleased]
 
 ### Ditambahkan
+- **Fitur Tampilan QR Meja & Menu pada Layar Pemesanan Pelanggan (`src/screens/CustomerOrder.tsx`, `src/components/TableQrModal.tsx`)**:
+  - Menampilkan pratinjau visual QR Code interaktif langsung di kartu status meja pelanggan (`assignedTable`) beserta keterangan panduan *"Scan QR ini untuk memesan bersama di meja yang sama"*.
+  - Menyediakan tombol chip *"Lihat QR Meja"* dan *"Tampilkan QR Meja & Menu"* yang membuka modal interaktif `TableQrModal`.
+  - Pelanggan maupun staf dapat memperbesar QR Code, menyalin URL pesanan meja, membuka tautan langsung, memilih meja langsung dari modal (`onSelectTable`), serta mencetak kartu akrilik meja.
 - **Integrasi Cloud Database Supabase & Realtime Sync (`src/lib/supabase.ts`, `src/storage/supabase-sync.ts`, `supabase/schema.sql`)**:
   - Menghubungkan aplikasi ke proyek Supabase `zkizippqpzbevvegapke` dengan dependensi `@supabase/supabase-js`.
   - Menginisialisasi 7 tabel database dengan RLS policy aman: `categories`, `products`, `dining_tables`, `orders`, `transactions`, `settings`, `users`.

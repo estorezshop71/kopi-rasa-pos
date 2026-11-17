@@ -1,8 +1,10 @@
 'use client';
 import Link from 'next/link';
 import { useState } from 'react';
+import { QrCode } from 'lucide-react';
 import { useApp } from '../app/AppProvider';
 import { TableMap } from '../components/TableMap';
+import { TableQrModal } from '../components/TableQrModal';
 import { Badge, Button, Card, EmptyState, Field, Modal, Skeleton } from '../components/ui';
 import { confirmOrder, proposeRemoval, rejectOrder, releaseTable, withdrawProposal, cancelOrder } from '../domain/orders';
 import type { Order } from '../domain/types';
@@ -16,6 +18,7 @@ type Dlg = { kind: 'reject' | 'propose'; order: Order } | null;
 export function CashierOrders() {
   const { state, act, toast } = useApp();
   const [dlg, setDlg] = useState<Dlg>(null); const [reason, setReason] = useState(''); const [picked, setPicked] = useState<string[]>([]); const [err, setErr] = useState('');
+  const [qrOpen, setQrOpen] = useState(false);
   if (!state) return <div className="main-pad"><Skeleton h={240} /></div>;
   const groups = queueGroups(state.orders);
   const total = groups.reduce((s, g) => s + g.orders.length, 0);
@@ -34,7 +37,12 @@ export function CashierOrders() {
 
   return (
     <div className="main-pad">
-      <h1 className="font-display text-2xl">Order Aktif</h1>
+      <div className="flex items-center justify-between mb-4" style={{ flexWrap: 'wrap', gap: 12 }}>
+        <h1 className="font-display text-2xl m-0">Order Aktif</h1>
+        <Button variant="outline" onClick={() => setQrOpen(true)}>
+          <QrCode size={18} /> QR Menu &amp; Meja
+        </Button>
+      </div>
       {total === 0 && <EmptyState title={T.state.emptyOrders} hint="Pesanan baru dari pelanggan akan muncul di sini." />}
       <div className="grid gap-4" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))' }}>
         {groups.map((g) => g.orders.length === 0 ? null : (
@@ -106,6 +114,8 @@ export function CashierOrders() {
           <div className="flex gap-2 justify-end"><Button variant="outline" onClick={close}>Batal</Button><Button variant={dlg.kind === 'reject' ? 'danger' : 'primary'} onClick={() => void submitDlg()}>{dlg.kind === 'reject' ? T.action.reject : 'Kirim Usulan'}</Button></div>
         </Modal>
       )}
+
+      {qrOpen && <TableQrModal tables={state.tables} onClose={() => setQrOpen(false)} />}
     </div>
   );
 }

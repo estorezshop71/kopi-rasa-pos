@@ -200,3 +200,43 @@ body { margin: 0; min-height: 100dvh; }
     visibility: visible !important;
   }
 }
+
+/* Konfigurasi cetak kartu stand meja QR */
+@media print {
+  body.printing-table-cards {
+    width: 100% !important;
+    height: auto !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  body.printing-table-cards .print-area {
+    display: none !important;
+  }
+
+  body.printing-table-cards .print-only-cards {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 16px !important;
+    justify-content: center !important;
+    padding: 0 !important;
+  }
+
+  body.printing-table-cards .print-table-card {
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    width: 90mm !important;
+    height: 130mm !important;
+    border: 1.5px dashed #8c786a !important;
+    border-radius: 12px !important;
+    padding: 16px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: center !important;
+    box-sizing: border-box !important;
+    background: #ffffff !important;
+    color: #2b1810 !important;
+  }
+}
